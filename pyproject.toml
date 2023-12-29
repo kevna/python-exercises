@@ -8,6 +8,7 @@ packages = [
     { include = "life", from = "src" },
     { include = "sorting", from = "src" },
     { include = "sudoku", from = "src" },
+    { include = "refactoring", from = "src" },
 ]
 
 [tool.poetry.dependencies]
