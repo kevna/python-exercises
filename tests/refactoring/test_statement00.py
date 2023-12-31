@@ -1,6 +1,6 @@
 import pytest
 
-from refactoring import statement00, statement01
+from refactoring import statement00, statement01, statement02
 
 
 @pytest.mark.parametrize('invoice, plays, expected', (
@@ -28,7 +28,7 @@ from refactoring import statement00, statement01
         ),
     ),
 ))
-@pytest.mark.parametrize('module', (statement00, statement01))
+@pytest.mark.parametrize('module', (statement00, statement01, statement02))
 def test_statement(module, invoice, plays, expected):
     result = module.statement(invoice, plays)
     assert expected == result
