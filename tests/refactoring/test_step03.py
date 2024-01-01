@@ -1,6 +1,7 @@
 import pytest
 
 from refactoring.step03 import statement as statement03
+from refactoring.step04 import statement as statement04
 
 
 BIGCO_INVOICE = {
@@ -49,7 +50,7 @@ PLAYS = {
         },
     ),
 ))
-@pytest.mark.parametrize('module', (statement03,))
+@pytest.mark.parametrize('module', (statement03, statement04))
 def test_create_statement_data(module, invoice, plays, expected):
     result = module.create_statement_data(invoice, plays)
     assert expected == result
@@ -69,7 +70,7 @@ def test_create_statement_data(module, invoice, plays, expected):
         ),
     ),
 ))
-@pytest.mark.parametrize('module', (statement03,))
+@pytest.mark.parametrize('module', (statement03, statement04))
 def test_statement(module, invoice, plays, expected):
     result = module.statement(invoice, plays)
     assert expected == result
@@ -92,7 +93,7 @@ def test_statement(module, invoice, plays, expected):
         ),
     ),
 ))
-@pytest.mark.parametrize('module', (statement03,))
+@pytest.mark.parametrize('module', (statement03, statement04))
 def test_statement_html(module, invoice, plays, expected):
     result = module.statement_html(invoice, plays)
     assert expected == result
